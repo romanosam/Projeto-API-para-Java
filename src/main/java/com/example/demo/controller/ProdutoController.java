@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/produtos")
@@ -32,13 +31,13 @@ public class ProdutoController {
     }
 
     @PostMapping
-    public ResponseEntity<Produto> criar(@RequestBody @Valid ProdutoDTO dto) {
+    public ResponseEntity<Produto> criar(@RequestBody @Valid ProdutoDTO dto) throws java.net.URISyntaxException {
         Produto produto = new Produto();
         produto.setNome(dto.nome());
         produto.setQuantidade(dto.quantidade());
         produto.setPreco(dto.preco());
         Produto salvo = produtoService.salvar(produto);
-        return ResponseEntity.created(URI.create("/api/produtos/" + salvo.getId())).body(salvo);
+        return ResponseEntity.created(new URI("/api/produtos/" + salvo.getId())).body(salvo);
     }
 
     @PutMapping("/{id}")

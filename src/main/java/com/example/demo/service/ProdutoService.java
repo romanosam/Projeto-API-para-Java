@@ -21,11 +21,17 @@ public class ProdutoService {
     }
 
     public Produto buscarPorId(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException("Id não pode ser nulo");
+        }
         return produtoRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado com id " + id));
     }
 
     public Produto salvar(Produto produto) {
+        if (produto == null) {
+            throw new IllegalArgumentException("Produto não pode ser nulo");
+        }
         return produtoRepository.save(produto);
     }
 
@@ -39,6 +45,8 @@ public class ProdutoService {
 
     public void deletar(Long id) {
         Produto existente = buscarPorId(id);
-        produtoRepository.delete(existente);
+        if (existente != null) {
+            produtoRepository.delete(existente);
+        }
     }
 }
