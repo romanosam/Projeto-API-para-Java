@@ -1,33 +1,125 @@
-# Projeto Java - Demo
 
-Este é um projeto de exemplo Spring Boot que expõe uma API REST para gerenciar produtos.
+# ☕ Projeto Java
 
-## Tecnologias
-- Java 21
-- Spring Boot 3.5.11
-- Spring Data JPA
-- H2 (banco em memória)
+Este é um projeto desenvolvido em Java utilizando Maven como ferramenta de gerenciamento de dependências e build.
+
+---
+
+## 📌 Tecnologias Utilizadas
+
+- Java (JDK 17 ou superior)
 - Maven
+- VS Code / IntelliJ / Eclipse
 
-## Como executar
-1. Compile e execute com Maven:
-   ```sh
-   mvn clean spring-boot:run
-   ```
-2. A aplicação inicializará em `http://localhost:8080`.
+---
 
-## Endpoints disponíveis
-- `GET /api/produtos` - listar todos os produtos
-- `GET /api/produtos/{id}` - obter produto por ID
-- `POST /api/produtos` - criar novo produto
-- `PUT /api/produtos/{id}` - atualizar produto
-- `DELETE /api/produtos/{id}` - deletar produto
+## 🚀 Como Executar o Projeto
 
-Também há o actuator em `/actuator`.
+### 🔹 1. Pré-requisitos
 
-## Banco de dados
-O projeto utiliza H2 em memória (`jdbc:h2:mem:testdb`). Os dados são perdidos ao parar a aplicação.
+Antes de começar, você precisa ter instalado:
 
-## Observações
-- Use uma ferramenta como Postman, curl ou `Invoke-RestMethod` para testar os endpoints.
-- O comando `curl` nativo do PowerShell é um alias; use `curl.exe` ou `Invoke-RestMethod` para requisições HTTP reais.
+- Java JDK 17 ou superior
+- Maven
+- Git (opcional)
+
+Para verificar se está tudo instalado corretamente:
+
+```bash
+java -version
+javac -version
+mvn -version
+🔹 2. Clonar o Repositório
+git clone https://github.com/seu-usuario/seu-repositorio.git
+cd seu-repositorio
+
+Ou baixe o arquivo ZIP e extraia na sua máquina.
+
+🔹 3. Executar o Projeto
+
+Certifique-se de estar na pasta onde está o arquivo pom.xml.
+
+mvn clean install
+
+Depois execute:
+
+mvn exec:java
+
+Ou, se for Spring Boot:
+
+mvn spring-boot:run
+🛠 Executando no VS Code
+
+Abra a pasta do projeto no VS Code
+
+Instale a extensão Extension Pack for Java
+
+Abra a classe principal (que contém public static void main)
+
+Clique em Run ou pressione F5
+
+📦 Gerando Arquivo .jar
+
+Para gerar o arquivo executável:
+
+mvn clean package
+
+O arquivo .jar será gerado na pasta:
+
+target/
+
+Para executar o .jar:
+
+java -jar nome-do-arquivo.jar
+📂 Estrutura do Projeto
+Projeto Java/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   └── resources/
+│
+├── target/
+├── pom.xml
+└── README.md
+🧪 Funcionalidades
+
+Execução via terminal
+
+Estrutura organizada com Maven
+
+Código modular
+
+Fácil manutenção e expansão
+
+👨‍💻 Autor
+
+Samuel Romano de Almeida
+
+📄 Licença
+
+Este projeto está sob a licença MIT.
+
+
+---
+
+# 🎯 Se você quiser deixar mais profissional ainda
+
+Posso adicionar:
+
+- ✔️ Badge de versão do Java
+- ✔️ Badge de build
+- ✔️ Descrição técnica detalhada
+- ✔️ Explicação das classes
+- ✔️ Seção de contribuição
+- ✔️ Prints de execução
+- ✔️ Documentação técnica
+
+---
+
+Se você me disser:
+- Qual é o objetivo do projeto?
+- O que ele faz?
+- É console, API ou interface gráfica?
+
+Eu posso personalizar o README 100% específico para o seu sistema 🚀
