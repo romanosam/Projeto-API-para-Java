@@ -1,74 +1,104 @@
+☕ Projeto Java
 
-# ☕ Projeto Java
+Este é um projeto desenvolvido em Java, utilizando Maven para gerenciamento de dependências e automação de build.
 
-Este é um projeto desenvolvido em Java utilizando Maven como ferramenta de gerenciamento de dependências e build.
+O objetivo deste projeto é executar a aplicação a partir da classe principal, permitindo sua execução via terminal ou IDE.
 
----
+📌 Tecnologias Utilizadas
 
-## 📌 Tecnologias Utilizadas
+Java (JDK 17 ou superior recomendado)
 
-- Java (JDK 17 ou superior)
-- Maven
-- VS Code / IntelliJ / Eclipse
+Maven
 
----
+VS Code / IntelliJ IDEA / Eclipse
 
-## 🚀 Como Executar o Projeto
+Git (opcional)
 
-### 🔹 1. Pré-requisitos
+🚀 Como Executar o Projeto
+🔹 1. Pré-requisitos
 
-Antes de começar, você precisa ter instalado:
+Antes de executar, verifique se você possui instalado:
 
-- Java JDK 17 ou superior
-- Maven
-- Git (opcional)
+Java JDK 17 ou superior
 
-Para verificar se está tudo instalado corretamente:
+Maven
 
-```bash
+Para verificar se está tudo instalado corretamente, execute no terminal:
+
 java -version
 javac -version
 mvn -version
+
+Se todos retornarem versões instaladas, você está pronto para continuar.
+
 🔹 2. Clonar o Repositório
+
+Se estiver usando Git:
+
 git clone https://github.com/seu-usuario/seu-repositorio.git
 cd seu-repositorio
 
-Ou baixe o arquivo ZIP e extraia na sua máquina.
+Ou faça download do arquivo ZIP e extraia na sua máquina.
 
-🔹 3. Executar o Projeto
+🔹 3. Executar com Maven
 
-Certifique-se de estar na pasta onde está o arquivo pom.xml.
+Certifique-se de estar na pasta onde está localizado o arquivo pom.xml.
+
+Execute:
 
 mvn clean install
 
-Depois execute:
+Depois execute o projeto com:
 
 mvn exec:java
 
-Ou, se for Spring Boot:
+Se for um projeto Spring Boot:
 
 mvn spring-boot:run
-🛠 Executando no VS Code
+🛠 Executando pela IDE
+▶ VS Code
 
-Abra a pasta do projeto no VS Code
+Abra a pasta do projeto.
 
-Instale a extensão Extension Pack for Java
+Instale a extensão Extension Pack for Java.
 
-Abra a classe principal (que contém public static void main)
+Abra a classe que contém o método:
 
-Clique em Run ou pressione F5
+public static void main(String[] args)
 
-📦 Gerando Arquivo .jar
+Clique em Run ou pressione F5.
+
+▶ IntelliJ IDEA
+
+Abra o projeto.
+
+Aguarde a indexação.
+
+Localize a classe principal.
+
+Clique com o botão direito → Run.
+
+▶ Eclipse
+
+Import → Existing Maven Projects.
+
+Selecione a pasta do projeto.
+
+Clique com botão direito na classe principal.
+
+Run As → Java Application.
+
+📦 Gerando Arquivo Executável (.jar)
 
 Para gerar o arquivo executável:
 
 mvn clean package
 
-O arquivo .jar será gerado na pasta:
+O arquivo será gerado na pasta:
 
 target/
 
-Para executar o .jar:
+Para executar o arquivo gerado:
 
 java -jar nome-do-arquivo.jar
 📂 Estrutura do Projeto
@@ -82,44 +112,43 @@ Projeto Java/
 ├── target/
 ├── pom.xml
 └── README.md
-🧪 Funcionalidades
+🧪 Como Utilizar Após Executar
 
-Execução via terminal
+Dependendo do tipo da aplicação:
 
-Estrutura organizada com Maven
+✔ Aplicação de Console
 
-Código modular
+A interação ocorre via terminal.
 
-Fácil manutenção e expansão
+Siga as instruções exibidas na tela.
+
+Digite as entradas solicitadas.
+
+✔ Aplicação Web
+
+Após iniciar, acesse no navegador:
+
+http://localhost:8080
+✔ Aplicação com Interface Gráfica
+
+Uma janela será aberta para interação.
+
+Utilize os botões e campos disponíveis.
+
+🧹 Limpando o Projeto
+
+Para limpar arquivos compilados:
+
+mvn clean
+📖 Possíveis Problemas
+Erro: "MissingProjectException"
+
+Você não está na pasta onde está o pom.xml.
+
+Erro: "mvn not recognized"
+
+O Maven não está instalado ou não está configurado no PATH.
 
 👨‍💻 Autor
 
 Samuel Romano de Almeida
-
-📄 Licença
-
-Este projeto está sob a licença MIT.
-
-
----
-
-# 🎯 Se você quiser deixar mais profissional ainda
-
-Posso adicionar:
-
-- ✔️ Badge de versão do Java
-- ✔️ Badge de build
-- ✔️ Descrição técnica detalhada
-- ✔️ Explicação das classes
-- ✔️ Seção de contribuição
-- ✔️ Prints de execução
-- ✔️ Documentação técnica
-
----
-
-Se você me disser:
-- Qual é o objetivo do projeto?
-- O que ele faz?
-- É console, API ou interface gráfica?
-
-Eu posso personalizar o README 100% específico para o seu sistema 🚀
