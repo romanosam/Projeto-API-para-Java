@@ -1,0 +1,31 @@
+# Build do Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs e temporários
+*.log
+temp/
+tmp/
+
+# Variáveis de ambiente
+.env
+
+# Banco H2 em arquivo (se usado)
+*.mv.db
+*.trace.db

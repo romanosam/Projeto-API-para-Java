@@ -45,8 +45,6 @@ public class ProdutoService {
 
     public void deletar(Long id) {
         Produto existente = buscarPorId(id);
-        if (existente != null) {
-            produtoRepository.delete(existente);
-        }
+        produtoRepository.delete(existente);
     }
 }
