@@ -18,10 +18,12 @@ public class Produto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 120)
     private String nome;
 
+    @Column(nullable = false)
     private Integer quantidade;
 
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal preco;
 }

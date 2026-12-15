@@ -1,0 +1,21 @@
+# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Maven baixado na mão e arquivos temporários
+apache-maven/
+apache-maven*.zip
+temp/
+
+# Editores
+.vscode/
+.idea/
+*.iml
+
+# Variáveis de ambiente e segredos
+.env
+*.env
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "API de Produtos",
+    "description": "Requisições de exemplo para a API de Produtos. Troque a variável baseUrl se a API não estiver em localhost:8080.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Listar produtos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/produtos"
+      }
+    },
+    {
+      "name": "Buscar produto por id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/produtos/{{id}}"
+      }
+    },
+    {
+      "name": "Criar produto",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Teclado Mecânico\",\n  \"quantidade\": 10,\n  \"preco\": 249.90\n}"
+        },
+        "url": "{{baseUrl}}/api/produtos"
+      }
+    },
+    {
+      "name": "Atualizar produto",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Teclado Mecânico RGB\",\n  \"quantidade\": 8,\n  \"preco\": 279.90\n}"
+        },
+        "url": "{{baseUrl}}/api/produtos/{{id}}"
+      }
+    },
+    {
+      "name": "Excluir produto",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/produtos/{{id}}"
+      }
+    },
+    {
+      "name": "Criar produto inválido (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"\",\n  \"quantidade\": -1,\n  \"preco\": -5\n}"
+        },
+        "url": "{{baseUrl}}/api/produtos"
+      }
+    },
+    {
+      "name": "Saúde da aplicação",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/actuator/health"
+      }
+    }
+  ]
+}

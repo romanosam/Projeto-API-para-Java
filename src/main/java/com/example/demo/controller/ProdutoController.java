@@ -1,11 +1,13 @@
 package com.example.demo.controller;
 
 import com.example.demo.dto.ProdutoDTO;
+import com.example.demo.dto.ProdutoResponse;
 import com.example.demo.entity.Produto;
 import com.example.demo.service.ProdutoService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.List;
@@ -21,32 +23,30 @@ public class ProdutoController {
     }
 
     @GetMapping
-    public List<Produto> listar() {
-        return produtoService.listarTodos();
+    public List<ProdutoResponse> listar() {
+        return produtoService.listarTodos().stream()
+                .map(ProdutoResponse::de)
+                .toList();
     }
 
     @GetMapping("/{id}")
-    public Produto buscar(@PathVariable Long id) {
-        return produtoService.buscarPorId(id);
+    public ProdutoResponse buscar(@PathVariable Long id) {
+        return ProdutoResponse.de(produtoService.buscarPorId(id));
     }
 
     @PostMapping
-    public ResponseEntity<Produto> criar(@RequestBody @Valid ProdutoDTO dto) throws java.net.URISyntaxException {
-        Produto produto = new Produto();
-        produto.setNome(dto.nome());
-        produto.setQuantidade(dto.quantidade());
-        produto.setPreco(dto.preco());
-        Produto salvo = produtoService.salvar(produto);
-        return ResponseEntity.created(new URI("/api/produtos/" + salvo.getId())).body(salvo);
+    public ResponseEntity<ProdutoResponse> criar(@RequestBody @Valid ProdutoDTO dto) {
+        Produto salvo = produtoService.criar(dto);
+        URI local = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(salvo.getId())
+                .toUri();
+        return ResponseEntity.created(local).body(ProdutoResponse.de(salvo));
     }
 
     @PutMapping("/{id}")
-    public Produto atualizar(@PathVariable Long id, @RequestBody @Valid ProdutoDTO dto) {
-        Produto dados = new Produto();
-        dados.setNome(dto.nome());
-        dados.setQuantidade(dto.quantidade());
-        dados.setPreco(dto.preco());
-        return produtoService.atualizar(id, dados);
+    public ProdutoResponse atualizar(@PathVariable Long id, @RequestBody @Valid ProdutoDTO dto) {
+        return ProdutoResponse.de(produtoService.atualizar(id, dto));
     }
 
     @DeleteMapping("/{id}")
