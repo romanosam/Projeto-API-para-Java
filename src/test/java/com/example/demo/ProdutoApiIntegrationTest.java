@@ -98,4 +98,16 @@ class ProdutoApiIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"));
     }
+
+    @Test
+    void documentacaoOpenApiEstaPublicada() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.info.title").value("API de Produtos"))
+                .andExpect(jsonPath("$.paths['/api/produtos']").exists())
+                .andExpect(jsonPath("$.paths['/api/produtos/{id}']").exists());
+
+        mockMvc.perform(get("/swagger-ui/index.html"))
+                .andExpect(status().isOk());
+    }
 }
